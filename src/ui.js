@@ -20,7 +20,7 @@ const COINS = ["var(--coin)", "var(--coin-hi)", "var(--up)"];
 
 /** HUD insignia colors. The original engine IDs remain stable for compatibility. */
 const PAINT = {
-    pepe: ["#f47321", "#472d28", "#ffe0a9"],
+    pepe: ["#ed5068", "#573b50", "#f4c6b9"],
     diamond: ["#67d8e9", "#1c404c", "#a7faff"],
     rug: ["#b5a2ff", "#383251", "#eee4ff"],
     moon: ["#f6d071", "#4d4430", "#fff1bd"],

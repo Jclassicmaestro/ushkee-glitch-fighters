@@ -43,7 +43,7 @@ const ATTACKS = BITS.hit | BITS.kick | BITS.special | BITS.super;
 export const FROGS = [
     {
         id: "pepe",
-        name: "Pepe",
+        name: "Nullstrike",
         hp: 100,
         speed: 1,
         power: 1,

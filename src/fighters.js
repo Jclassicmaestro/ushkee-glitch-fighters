@@ -11,6 +11,7 @@ import { mix, normalView, positionViewDirection, pow } from "three/tsl";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { dress, seeThrough, surface } from "./materials.js";
 import { MOVES } from "./round.js";
+import { nullstrikePieces } from "./corrupted.js";
 
 const LIP = 0xa9502f;
 const LOOKS = [
@@ -58,6 +59,7 @@ export function sculpt(detail = 1, only = null) {
         return api;
     };
     const api = {
+        mesh: (geometry, color, at, scale, turn) => put(geometry, color, at, scale, turn),
         as(next) {
             kind = only ?? next;
             return api;
@@ -393,14 +395,14 @@ export function createPoser(clock = 0) {
  * bout against itself; `gold` makes it a statue. It stands on y = 0 with
  * its origin between its feet, 1.7 m tall, facing +x.
  */
-export function createFighter({ frog = 0, alt = false, gold = false } = {}) {
+export function createFighter({ frog = 0, alt = false, gold = false, neutral = false } = {}) {
     const look = gold
         ? { skin: 0xffc21a, shade: 0xd99a0c, top: 0xf2ae12, pants: 0xc98a08, glove: 0xffd75a, shoe: 0xb87a06 }
         : { ...LOOKS[frog], ...(alt ? { top: ALT_TOP[frog] } : {}) };
-    const shapes = pieces(frog, look, gold);
+    const shapes = frog === 0 || neutral ? nullstrikePieces(sculpt, { alt, gold, neutral }) : pieces(frog, look, gold);
     const paint = surface();
     const root = new THREE.Group();
-    root.name = "fighter";
+    root.name = neutral ? "Training avatar" : frog === 0 ? "Nullstrike" : "fighter";
     // Everything turns about the hips when the fighter is thrown.
     const spin = new THREE.Group();
     const rig = new THREE.Group();
@@ -415,11 +417,19 @@ export function createFighter({ frog = 0, alt = false, gold = false } = {}) {
     const torso = piece(shapes.torso),
         head = piece(shapes.head);
     const limb = (first, second, z) => ({ first: piece(first), second: piece(second), z });
-    const wide = frog === 4 ? 1.16 : 1;
+    const wide = frog === 4 ? 1.16 : frog === 0 || neutral ? 0.82 : 1;
     const armA = limb(shapes.upper, shapes.fore, 0.29 * wide),
         armB = limb(shapes.upper, shapes.fore, -0.29 * wide),
         legA = limb(shapes.thigh, shapes.shin, 0.13 * wide),
         legB = limb(shapes.thigh, shapes.shin, -0.13 * wide);
+    const footA = shapes.foot ? piece(shapes.foot) : null;
+    const footB = shapes.foot ? piece(shapes.foot) : null;
+    function placeFoot(mesh, limb, joints, height) {
+        if (!mesh) return;
+        const [, , knee, angle] = joints;
+        mesh.position.set(knee[0] + Math.sin(angle) * SHIN, knee[1] - Math.cos(angle) * SHIN, limb.z);
+        mesh.rotation.z = angle * THREE.MathUtils.clamp(height * 2, 0, 1);
+    }
     let glass = null;
     if (frog === 3 && !gold) {
         const bowl = new MeshStandardNodeMaterial({
@@ -447,6 +457,8 @@ export function createFighter({ frog = 0, alt = false, gold = false } = {}) {
         place(armB, j.armB);
         place(legA, j.legA);
         place(legB, j.legB);
+        placeFoot(footA, legA, j.legA, j.footA);
+        placeFoot(footB, legB, j.legB, j.footB);
         spin.position.set(j.hx, j.low, 0);
         rig.position.set(-j.hx, -j.low, 0);
         spin.rotation.z = j.turn;
@@ -483,7 +495,7 @@ export function createFighter({ frog = 0, alt = false, gold = false } = {}) {
  * It faces +z, as the avatar kit's avatars do.
  */
 export function createBearer(height) {
-    const frog = createFighter({ frog: 0 });
+    const frog = createFighter({ frog: 0, neutral: true });
     const root = new THREE.Group();
     root.name = "bearer";
     frog.root.rotation.y = -Math.PI / 2;

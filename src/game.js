@@ -281,7 +281,7 @@ export default function createGame(context) {
     // Everyone fights as their own avatar. Pepe stands in for one that is
     // missing or not there yet, and is then nobody's rival.
     const wearing = () => kit?.self.kind === "vrm";
-    const nextRival = () => rivalFor(visit.streak, wearing() ? YOU : 0);
+    const nextRival = () => rivalFor(visit.streak, YOU);
 
     // The fight this visitor is watching: a seat at the ropes, not at the
     // table. Its bout is a replay of what the room shows (src/feed.js), and
@@ -747,9 +747,9 @@ export default function createGame(context) {
     /** Whose face stands for a player: the one that is drawn. */
     const faceOf = (bout, id) => {
         const frog = bout.frogs[id];
-        return FROGS[frog === YOU && !avatarOf(id) ? 0 : frog].id;
+        return FROGS[frog].id;
     };
-    /** The frog that is drawn: Pepe stands in for an avatar not there. */
+    /** The engine slot that is drawn: a separate neutral model stands in for a missing avatar. */
     const frogFor = (bout, side) =>
         bout.f[side].frog === YOU ? 0 : bout.f[side].frog;
 
@@ -777,11 +777,12 @@ export default function createGame(context) {
         }
         const frog = frogFor(bout, side);
         const twin =
-            side === 1 && !avatarFor(bout, 0) && frogFor(bout, 0) === frog;
-        const name = `${frog}:${twin ? 1 : 0}`;
+            side === 1 && bout.f[0].frog !== YOU && bout.f[1].frog !== YOU && frogFor(bout, 0) === frog;
+        const neutral = bout.f[side].frog === YOU;
+        const name = neutral ? `training:${side}` : `${frog}:${twin ? 1 : 0}`;
         let fighter = cast.get(name);
         if (!fighter) {
-            fighter = createFighter({ frog, alt: twin });
+            fighter = createFighter({ frog, alt: twin, neutral });
             cast.set(name, fighter);
             stage.add(fighter.root);
         }
@@ -1194,7 +1195,7 @@ export default function createGame(context) {
         stage.visible = false;
         scene.add(player, kit.group, stage);
         sound = createSound(context.audio);
-        progress(0.4, "Waking the frogs…");
+        progress(0.4, "Preparing fighters…");
         setScreen("boot");
         resize();
         placePlayer(walker.state);
