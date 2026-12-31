@@ -1,4 +1,4 @@
-// The browser host for Rekt Fighter. It runs the game through the lifecycle
+// The browser host for Ushkee: Glitch Fighters. It runs the game through the lifecycle
 // on the page's canvas, binds the keyboard, the mouse drag, the touch
 // controls and the gamepad to the actions game.json declares, and is the
 // game's one way to the Oncyber page: identity, the visit (arrival and
@@ -171,7 +171,7 @@ const results = createResults((result) => page.post("result", { result }));
 // everything that talks to the page. On its own (`oncyber dev`) the values
 // go to this browser's storage under the game's id.
 const saved = connectSavedData({
-    namespace: "rekt-fighter",
+    namespace: "ushkee-glitch-fighters",
     declared: manifest.saved,
 });
 page.hello();
@@ -316,7 +316,7 @@ async function start() {
         onSwap: (swap) => {
             drafts.report(swap);
             if (swap.state !== "applied")
-                console.error("[rekt-fighter] draft", swap.version, swap.error);
+                console.error("[ushkee-glitch-fighters] draft", swap.version, swap.error);
         },
     });
     // The host owns the clock. It stops while a check plays its scenario
@@ -334,11 +334,11 @@ async function start() {
         onChange: () => {
             last = performance.now();
         },
-        onError: (error) => console.error("[rekt-fighter]", error),
+        onError: (error) => console.error("[ushkee-glitch-fighters]", error),
     });
     const stopPausing = bindPausing(pausing, { document, window });
     const keys = bindSessionKeys(session, {
-        game: "rekt-fighter",
+        game: "ushkee-glitch-fighters",
         prefix: GAME_MESSAGE_PREFIX,
         input: manifest.runtime.input,
         paused: () => bridge.soloMatch?.() && pausing.hold("input"),
@@ -401,7 +401,7 @@ async function start() {
             try {
                 session.tick(Math.max(0, now - last) / 1000);
             } catch (error) {
-                console.error("[rekt-fighter]", error);
+                console.error("[ushkee-glitch-fighters]", error);
                 health.stageFailed("update", error);
             }
         last = now;

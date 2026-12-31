@@ -1,11 +1,11 @@
 {
-  "name": "rekt-fighter",
+  "name": "ushkee-glitch-fighters",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "oncyber": {
-    "id": "rekt-fighter",
-    "site": "oncyber"
+    "id": "ushkee-glitch-fighters",
+    "site": "https://oo.gg"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",

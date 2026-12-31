@@ -18,17 +18,16 @@ import markup from "./ui.html?raw";
 
 const COINS = ["var(--coin)", "var(--coin-hi)", "var(--up)"];
 
-/** Each fighter's colours on a card, by its id. */
+/** HUD insignia colors. The original engine IDs remain stable for compatibility. */
 const PAINT = {
-    pepe: ["#5fae3a", "#47892a", "#2f62d8"],
-    diamond: ["#4d9c4f", "#39793b", "#35c8ea"],
-    rug: ["#86b83c", "#67902b", "#6a2fb5"],
-    moon: ["#57b56a", "#3f8f51", "#eef2f8"],
-    bear: ["#8a4f2c", "#6d3b1f", "#a3161f"],
-    you: ["#ffd98a", "#cf8d06", "#1b4634"],
+    pepe: ["#f47321", "#472d28", "#ffe0a9"],
+    diamond: ["#67d8e9", "#1c404c", "#a7faff"],
+    rug: ["#b5a2ff", "#383251", "#eee4ff"],
+    moon: ["#f6d071", "#4d4430", "#fff1bd"],
+    bear: ["#ff435b", "#572330", "#ffa0ac"],
+    you: ["#f7eee6", "#3c4455", "#f47321"],
 };
-/** The faces that are not a frog's. */
-const FACES = { bear: "#rf-bear", you: "#rf-you" };
+const FACES = { you: "#gf-player" };
 /** What the touch buttons say, for a phone, which has no keys to name. */
 const TOUCH = { hit: "Hit", kick: "Kick", down: "Down" };
 
@@ -67,7 +66,7 @@ export function createUi({ signal, name = "", combos = [], actions = {}, keys = 
     logo.replaceChildren(
         ...name.split(/\s+/).map((word) => {
             const span = document.createElement("span");
-            span.textContent = word;
+            span.textContent = word.replace(/:$/, "");
             return span;
         })
     );
@@ -127,7 +126,7 @@ export function createUi({ signal, name = "", combos = [], actions = {}, keys = 
         svg.style.setProperty("--top", top);
         svg.firstElementChild.setAttribute(
             "href",
-            FACES[id] ?? "#rf-frog"
+            FACES[id] ?? "#gf-rival"
         );
     }
 
@@ -147,7 +146,7 @@ export function createUi({ signal, name = "", combos = [], actions = {}, keys = 
         current = next;
         ringside = watching;
         document.body.classList.toggle("watching", watching);
-        $("#leave-text").textContent = watching ? "Leave ringside" : "Paper hands";
+        $("#leave-text").textContent = watching ? "Leave ringside" : "Leave match";
         $("#another").hidden = true;
         document.body.dataset.screen = next;
         for (const id of ["title", "menu", "results"])
@@ -188,11 +187,11 @@ export function createUi({ signal, name = "", combos = [], actions = {}, keys = 
                           [["hit"], "Jab"],
                           [["kick"], "Kick"],
                           [["special"], "Throw"],
-                          [["super"], "Moon (full hype)"],
+                          [["super"], "Power burst (full meter)"],
                           [["down"], "+ jab or kick: uppercut, sweep"],
                           ...combos.slice(0, 2).map(({ name: called, keys: presses }) => [presses.flat(), called]),
                       ]
-                    : "Hold away to block. Hit, Hit, Hit is a combo. Moon needs full hype.",
+                    : "Hold away to block. Chain hits to combo. Power burst requires full power.",
                 9000
             );
             enter($(".side--a"), { from: "left", distance: 40 });
@@ -282,6 +281,7 @@ export function createUi({ signal, name = "", combos = [], actions = {}, keys = 
             name: box.querySelector(".side__name"),
             pips: box.querySelector(".pips"),
             face: box.querySelector(".face"),
+            healthBox: box.querySelector(".bar"),
             left: meter(box.querySelector(".bar__left")),
             lost: meter(box.querySelector(".bar__lost")),
             hype: meter(box.querySelector(".hype i")),
@@ -317,6 +317,10 @@ export function createUi({ signal, name = "", combos = [], actions = {}, keys = 
         s.left(hp);
         s.lost(hp);
         s.hype(hype);
+        const hpPercent = String(Math.round(Math.max(0, Math.min(1, hp)) * 100));
+        const powerPercent = String(Math.round(Math.max(0, Math.min(1, hype)) * 100));
+        if (s.healthBox.getAttribute("aria-valuenow") !== hpPercent) s.healthBox.setAttribute("aria-valuenow", hpPercent);
+        if (s.hypeBox.getAttribute("aria-valuenow") !== powerPercent) s.hypeBox.setAttribute("aria-valuenow", powerPercent);
         setState(s.box, hp < 0.26 ? "low" : hp < 0.55 ? "hurt" : "well");
         if (setState(s.hypeBox, hype >= 1 ? "full" : "some") && hype >= 1)
             pop(s.hypeBox, { scale: 1.2 });
@@ -328,7 +332,7 @@ export function createUi({ signal, name = "", combos = [], actions = {}, keys = 
         if (hits === s.chain) return;
         s.chain = hits;
         if (hits < 2) return;
-        s.combo.textContent = `${hits}x leverage`;
+        s.combo.textContent = `${hits} HIT COMBO`;
         s.combo.classList.add("show");
         pop(s.combo, { scale: 1.35 });
         cancel(s.timer);

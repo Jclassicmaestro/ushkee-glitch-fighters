@@ -179,12 +179,15 @@ export default function createGame(context) {
 
     // The interface: what its buttons do, and the keys game.json binds, so
     // a key cap never names a key of its own.
+    // Presentation-only names. The rule engine's combo order and moves are unchanged.
+    const comboTitles = ["Signal Strike", "Pulse Break", "Triple Surge", "Low Sweep",
+        "Skyline Uppercut", "Rebound", "Voltage Sweep", "Circuit Strike", "Overdrive", "System Break"];
     const ui = createUi({
         signal,
         name: manifest.name,
         // What to press for each combo, in the words of game.json's actions.
-        combos: COMBOS.map(({ name, keys }) => ({
-            name,
+        combos: COMBOS.map(({ name, keys }, index) => ({
+            name: comboTitles[index] ?? name,
             keys: [...keys].map(
                 (key) => ({ j: ["hit"], k: ["kick"], d: ["down", "kick"], u: ["down", "hit"] })[key]
             ),
@@ -232,7 +235,7 @@ export default function createGame(context) {
             : memberOf(id)?.name || kit?.others.get(id)?.name || "Player";
     const results = (operation, value = null) =>
         services.call("results", operation, value, signal).catch((error) => {
-            console.warn("[rekt-fighter] result", error?.message ?? error);
+            console.warn("[ushkee-glitch-fighters] result", error?.message ?? error);
             return null;
         });
     // Saved data goes through the host: the frame has no storage, the page
@@ -480,7 +483,7 @@ export default function createGame(context) {
         } else if (state.screen === "menu") ui.option("versus", tableNote(look));
         const called = !!look && !look.mine;
         if (called && !state.told && state.screen !== "arrival" && state.screen !== "menu")
-            ui.notice(`${look.names[0]} is looking for a fight in the Pit`);
+            ui.notice(`${look.names[0]} is looking for a fight in the arena`);
         state.told = called;
     }
     const tableNote = (look) =>
@@ -592,8 +595,8 @@ export default function createGame(context) {
             note: wearing()
                 ? "You fight as your own avatar. Gloves on."
                 : bridge.changeAvatar
-                ? "No avatar on, so Pepe fights for you. Put yours on with the Avatar button."
-                : "No avatar on, so Pepe fights for you.",
+                ? "No avatar selected. A training fighter will stand in. Choose Avatar to change."
+                : "No avatar selected. A training fighter will stand in.",
         });
         walker.place({});
         setScreen("menu");
@@ -638,19 +641,19 @@ export default function createGame(context) {
                     ? bout.winner === null
                         ? "Draw"
                         : `${names[bout.winner]} wins`
-                    : { won: "Up only", lost: "Rekt", draw: "Crab market" }[outcome],
+                    : { won: "VICTORY", lost: "DEFEAT", draw: "DRAW" }[outcome],
             text:
                 mine < 0
-                    ? "You had the best seat in the Pit."
+                    ? "Thanks for watching from ringside."
                     : outcome === "won"
                     ? solo
                         ? `${visit.streak} in a row. ${rival} is next.`
                         : "Your corner takes it."
                     : outcome === "lost"
                     ? solo
-                        ? "The streak is gone. But did you hear a bell?"
-                        : "Not financial advice: block more."
-                    : "Nobody made anything.",
+                        ? "Streak ended. Enter again to set a new record."
+                        : "Train, adapt and challenge again."
+                    : "The match ends in a draw.",
             corners: [0, 1].map((side) => ({
                 frog: faceOf(bout, bout.teams[side][0]),
                 name: names[side],
@@ -682,18 +685,18 @@ export default function createGame(context) {
                 world.ring();
                 const last = bout.wins[0] === bout.need - 1 && bout.wins[1] === bout.need - 1;
                 ui.call(last && bout.need > 1 ? "Final round" : `Round ${roundNumber(bout)}`, "chalk", 1000);
-            } else if (kind === "bell") ui.call("I didnt hear no bell", "coin", 1900);
+            } else if (kind === "bell") ui.call("SECOND WIND", "coin", 1900);
             else if (kind === "ko") {
                 const perfect = bout.f[1 - side].hp >= FROGS[bout.f[1 - side].frog].hp;
-                ui.call(perfect ? "Fully rekt" : "Rekt!", "down", 1700);
-            } else if (kind === "time") ui.call("Market closed", "chalk", 1700);
+                ui.call(perfect ? "PERFECT KO" : "KNOCKOUT", "down", 1700);
+            } else if (kind === "time") ui.call("TIME UP", "chalk", 1700);
             else if (kind === "super") {
                 state.dived = 0.5;
-                ui.call("To the moon!", "up", 800);
+                ui.call("POWER BURST", "up", 800);
             } else if (kind === "combo") {
                 world.cheer(0.7);
                 // A knockout, or a second wind, is the bigger news.
-                const called = COMBOS[news.x]?.name;
+                const called = comboTitles[news.x] ?? COMBOS[news.x]?.name;
                 if (called && bout.phase === "fight" && before !== "bell")
                     ui.call(called, "coin", 950);
             }
@@ -701,7 +704,7 @@ export default function createGame(context) {
         }
         if (bout.phase !== state.phase) {
             if (bout.phase === "fight" && state.phase === "intro") {
-                ui.call("LFG!", "up", 700);
+                ui.call("FIGHT", "up", 700);
                 sound.fight();
             } else if (bout.phase === "wait") {
                 // Usually everyone is there at once: then there is no wait.
@@ -1129,7 +1132,7 @@ export default function createGame(context) {
         // The page shows it, in the game's words.
         const progress = (value, label) =>
             context.loading.progress(value, label);
-        progress(0.1, "Opening the Pit…");
+        progress(0.1, "Opening Crimson Voltage…");
         const [photo, maps] = await Promise.all(
             ["look/night-city.hdr", "look/surfaces.webp"].map((path) => services.asset(path, signal))
         );

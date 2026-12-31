@@ -1,36 +1,17 @@
-<!-- One face, drawn once for frogs and once for the bear. Its colours come
-     from the card it is on (--skin, --shade, --top). -->
+<!-- Original, geometric fighter insignia; these are generic HUD markers,
+     not character portraits or new character models. -->
 <svg class="art" aria-hidden="true">
-    <symbol id="rf-frog" viewBox="0 0 64 56">
-        <path d="M8 56c2-9 11-13 24-13s22 4 24 13Z" fill="var(--top)" stroke="var(--pit)" stroke-width="3" />
-        <path d="M6 29C4 14 13 5 21 6c5 0 8 3 11 3s6-3 11-3c8-1 17 8 15 23-1 11-12 18-26 18S7 40 6 29Z" fill="var(--skin)" stroke="var(--pit)" stroke-width="3" />
-        <ellipse cx="20" cy="19" rx="10" ry="8" fill="#f8f8f0" stroke="var(--pit)" stroke-width="2.5" />
-        <ellipse cx="44" cy="19" rx="10" ry="8" fill="#f8f8f0" stroke="var(--pit)" stroke-width="2.5" />
-        <circle cx="23" cy="21" r="4" fill="var(--pit)" />
-        <circle cx="47" cy="21" r="4" fill="var(--pit)" />
-        <path d="M9 18c2-8 20-9 22 0ZM33 18c2-9 20-8 22 0Z" fill="var(--shade)" stroke="var(--pit)" stroke-width="2.5" />
-        <path d="M13 34c10 5 28 5 38 0 3 6-8 10-19 10S10 40 13 34Z" fill="#a9502f" stroke="var(--pit)" stroke-width="2.5" />
-        <path d="M15 38c9 3 25 3 34 0" fill="none" stroke="var(--pit)" stroke-width="2" />
+    <symbol id="gf-rival" viewBox="0 0 64 56">
+        <path d="M5 12 20 3h24l15 9v25L32 53 5 37Z" fill="var(--pit)" stroke="var(--skin)" stroke-width="2"/>
+        <path d="m16 17 8-7h16l8 7v16L32 43 16 33Z" fill="var(--shade)" stroke="var(--skin)" stroke-width="1.5"/>
+        <path d="m21 22 11 5 11-5-3 8-8 4-8-4Z" fill="var(--skin)"/>
+        <path d="M10 35 32 48 54 35" fill="none" stroke="var(--top)" stroke-width="2"/>
     </symbol>
-    <symbol id="rf-you" viewBox="0 0 64 56">
-        <path d="M6 56c1-11 11-15 26-15s25 4 26 15Z" fill="var(--top)" stroke="var(--pit)" stroke-width="3" />
-        <path d="M17 22C17 10 23 4 32 4s15 6 15 18c0 13-6 23-15 23S17 35 17 22Z" fill="var(--skin)" stroke="var(--pit)" stroke-width="3" />
-        <path d="M16 15c10 4 22 4 32 0v7c-10 4-22 4-32 0Z" fill="#ff3550" stroke="var(--pit)" stroke-width="2.5" />
-        <path d="m47 18 10-4-3 6 5 4-12-1Z" fill="#ff3550" stroke="var(--pit)" stroke-width="2.5" stroke-linejoin="round" />
-        <circle cx="12" cy="45" r="8" fill="#ff3550" stroke="var(--pit)" stroke-width="3" />
-        <circle cx="52" cy="45" r="8" fill="#ff3550" stroke="var(--pit)" stroke-width="3" />
-    </symbol>
-    <symbol id="rf-bear" viewBox="0 0 64 56">
-        <path d="M6 56c2-9 12-13 26-13s24 4 26 13Z" fill="var(--top)" stroke="var(--pit)" stroke-width="3" />
-        <circle cx="13" cy="12" r="8" fill="var(--skin)" stroke="var(--pit)" stroke-width="3" />
-        <circle cx="51" cy="12" r="8" fill="var(--skin)" stroke="var(--pit)" stroke-width="3" />
-        <path d="M8 28C8 13 18 6 32 6s24 7 24 22-10 20-24 20S8 43 8 28Z" fill="var(--skin)" stroke="var(--pit)" stroke-width="3" />
-        <path d="m15 17 12 5M49 17l-12 5" stroke="var(--pit)" stroke-width="4" stroke-linecap="round" />
-        <circle cx="22" cy="25" r="4" fill="#ff3550" stroke="var(--pit)" stroke-width="2" />
-        <circle cx="42" cy="25" r="4" fill="#ff3550" stroke="var(--pit)" stroke-width="2" />
-        <ellipse cx="32" cy="36" rx="12" ry="9" fill="#c08050" stroke="var(--pit)" stroke-width="2.5" />
-        <path d="M27 32h10l-5 5Z" fill="var(--pit)" />
-        <path d="m26 40 2 4 2-3h4l2 3 2-4" fill="#fff" stroke="var(--pit)" stroke-width="1.6" />
+    <symbol id="gf-player" viewBox="0 0 64 56">
+        <path d="M5 12 20 3h24l15 9v25L32 53 5 37Z" fill="var(--pit)" stroke="var(--skin)" stroke-width="2"/>
+        <path d="M17 18 32 9l15 9v15L32 44 17 33Z" fill="var(--shade)" stroke="var(--skin)" stroke-width="1.5"/>
+        <path d="m23 25 9-7 9 7-9 10Z" fill="var(--skin)"/>
+        <path d="M10 35 32 48 54 35" fill="none" stroke="var(--top)" stroke-width="2"/>
     </symbol>
 </svg>
 
@@ -39,15 +20,14 @@
 <section class="screen" id="title">
     <div class="title" data-hud="title-card">
         <h1 class="logo"></h1>
-        <p class="bell">i didnt hear no bell</p>
+        <p class="bell">Born from a glitch. Built for battle.</p>
         <p class="title__text">
-            Frogs, bears and bad trades. Best of three in the Pit: jab, kick,
-            throw candles, and get back up.
+            Enter Crimson Voltage, the Miami rooftop arena. Fight solo, challenge other players or watch from ringside.
         </p>
         <div class="actions">
             <button class="btn" id="title-lobby" hidden><span>Lobby</span></button>
             <button class="btn btn--go" id="title-go">
-                <span><kbd class="key" data-key="hit"></kbd>Enter the Pit</span>
+                <span><kbd class="key" data-key="hit"></kbd>Enter arena</span>
             </button>
         </div>
     </div>
@@ -59,17 +39,17 @@
         <div class="side__top">
             <b class="side__name"></b><span class="pips"></span>
         </div>
-        <div class="bar"><i class="bar__lost"></i><i class="bar__left"></i></div>
-        <div class="hype"><i></i><span>Hype</span></div>
+        <div class="bar" role="progressbar" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="bar__lost"></i><i class="bar__left"></i></div>
+        <div class="hype" role="progressbar" aria-label="Power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><span>POWER</span></div>
     </div>
-    <div class="clock" id="clock" data-hud="clock"><b>60</b></div>
+    <div class="clock" id="clock" data-hud="clock" aria-label="Round timer"><b>60</b></div>
     <div class="side side--b" data-hud="side-b" data-side="1">
         <svg class="face" viewBox="0 0 64 56" aria-hidden="true"><use /></svg>
         <div class="side__top">
             <b class="side__name"></b><span class="pips"></span>
         </div>
-        <div class="bar"><i class="bar__lost"></i><i class="bar__left"></i></div>
-        <div class="hype"><i></i><span>Hype</span></div>
+        <div class="bar" role="progressbar" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="bar__lost"></i><i class="bar__left"></i></div>
+        <div class="hype" role="progressbar" aria-label="Power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><span>POWER</span></div>
     </div>
     <p class="combo combo--a" data-hud="combo-a"></p>
     <p class="combo combo--b" data-hud="combo-b"></p>
@@ -102,7 +82,7 @@
     <div class="buttons" id="match-row" data-hud="match-row">
         <b class="ringside">Watching</b>
         <button class="btn btn--small" id="leave-bout">
-            <span id="leave-text">Paper hands</span>
+            <span id="leave-text">Leave match</span>
         </button>
         <button class="btn btn--small" id="another" hidden>
             <span><kbd class="key" data-key="kick"></kbd>Other fight</span>
@@ -114,7 +94,7 @@
 <section class="screen" id="menu">
     <div class="card" data-hud="menu-card">
         <div class="card__body">
-            <h2 class="card__title">Fight card</h2>
+            <h2 class="card__title">Choose your match</h2>
             <p class="card__text" id="menu-note"></p>
             <div class="options" id="options"></div>
             <ul class="combos" id="combos" aria-label="Combos"></ul>
@@ -144,8 +124,7 @@
                 </button>
                 <button class="btn" id="results-done">
                     <span
-                        ><kbd class="key" data-key="hit"></kbd>Back to the
-                        Pit</span
+                        ><kbd class="key" data-key="hit"></kbd>Back to arena</span
                     >
                 </button>
                 <button class="btn btn--go" id="results-next">

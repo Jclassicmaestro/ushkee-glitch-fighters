@@ -1,23 +1,23 @@
 {
-    "name": "Rekt Fighter",
+    "name": "Ushkee: Glitch Fighters",
     "avatar": "vrm",
     "listing": {
-        "tagline": "i didnt hear no bell",
-        "description": "A Pepe and crypto street fighter. Step in as your own avatar, land combos, throw candles, go to the moon and get back up. Fight whoever is in the Pit, one on one or in relays, or build a solo streak.",
+        "tagline": "Born from a glitch. Built for battle.",
+        "description": "Step into Crimson Voltage, a futuristic Miami rooftop arena. Fight as your avatar, chain combos, charge your power meter, and compete in solo, multiplayer or relay matches. Watch live bouts from ringside.",
         "players": {
             "min": 1,
             "max": 8
         },
         "tags": [
             "fighting",
-            "pepe",
-            "crypto",
+            "cyberpunk",
+            "multiplayer",
             "arcade",
             "party"
         ]
     },
     "page": {
-        "crowdLabel": "in the Pit"
+        "crowdLabel": "in Crimson Voltage"
     },
     "network": [
         "cyber.mypinata.cloud"
@@ -82,7 +82,7 @@
             }
         ],
         "solo": "solo",
-        "shared": "The Pit is one place for everyone at the link, with a party or alone. Whoever looks for a fight sits at the same table: two of them get a duel, three to eight a relay.",
+        "shared": "Crimson Voltage is one place for everyone at the link, with a party or alone. Whoever looks for a fight sits at the same table: two of them get a duel, three to eight a relay.",
         "late": "Someone who arrives while a fight is on can watch it from ringside, or start the next one at once: three rings run side by side.",
         "dropped": "The CPU plays their fighter and the bout goes on with the score kept. If they were running the bout another player takes it over. Back within twenty seconds, they get their fighter back.",
         "extra": "A fight seats eight. A ninth gets the next of three rings, and anyone can watch a fight or play solo instead."
@@ -213,7 +213,7 @@
                     "KeyI",
                     "KeyU"
                 ],
-                "touch": "button:Moon",
+                "touch": "button:Burst",
                 "gamepad": "right-trigger"
             },
             "jump": {
